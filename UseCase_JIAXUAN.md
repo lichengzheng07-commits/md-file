@@ -1,126 +1,167 @@
-# Use Case: Safe Word Verifier
+# UC-3: Check a caller with our secret question (Safe Word Verifier)
 
-**Student:** [Your Name]  
-**Team / Module:** [Team name], IT1125 Web Development Project, Dell InnovateDash AY2026 S2  
-**Problem-statement points addressed:** (1) Protective friction at high-risk moments, (3) Easy help requests and consented alerts to trusted supporters  
-**Supporting points:** (4) Privacy and independence, (5) Support levels and cognitive accessibility
+| | |
+|---|---|
+| **Student** | Jia Xuan |
+| **Team** | SafeStep (Afraz, Jia Xuan, Li Chengzheng, Adam) · IT1125 Web Development Project · Dell InnovateDash AY2026 S2 |
+| **Client** | Dell Technologies × MINDS |
+| **Feature** | Trusted Contact & Secret Verification Management (guidebook 2.3: Trusted Supporter & Consent Management), with full CRUD |
+
+**In one line:** when someone who *sounds* like a trusted person asks for money, a code or personal details, Aisha pauses and checks them with a secret question agreed in person, then gets a safe next step.
 
 ---
 
-## Main Feature
-**Safe Word Verifier** is a Trusted Contact and Secret Verification Management feature. It lets a PWID save trusted people with a shared secret question, check a caller's identity against that secret before acting, and get a safe next step if the check fails. It is a full CRUD feature (contacts and secrets, plus verification history), and it connects to the team's supporter and help-request features through the "Ask a helper" action.
+## 1. How this use case links to the team
 
-## 1. Summary
-Someone calls or sends a voice note pretending to be a person the PWID trusts (e.g. an AI-cloned voice of their mum) and asks for money, codes or personal details. The app makes the PWID **pause and verify** the caller with a pre-agreed secret question before acting, and guides them to a safe next step if verification fails.
-
-**Scenarios covered:**
-- **S1 (main):** A voice sounding like Mum asks Aisha for money. Covered by the main flow.
-- **S2:** A caller claiming to be her MINDS support worker asks for a one-time code. Same flow with a different contact.
-- **S3:** An unknown person claims to be a relative. Covered by A2 ("Someone else").
-
-## 2. Persona
-**Aisha, 24.** Mild intellectual disability. Works part-time and uses WhatsApp daily on her phone. Understands short sentences and icons best, and finds typing long answers tiring. Her mum has warned her about scams, but a caller who sounds like Mum would still pressure her. She wants to stay independent and does not want people reading her messages.
-
-## 3. Actors
-| Actor | Role |
+| Linked to | How |
 |---|---|
-| PWID (Aisha) | Primary. Starts the verification and sets up her own phrases. |
-| Trusted Contact (Mum, Dad, MINDS support worker) | Secondary. Agrees the secret with the PWID. Can be called through the app. |
-| System | Compares answers, applies friction and locks, logs events. |
-
-## 4. Preconditions
-1. PWID is logged in.
-2. PWID has at least one Trusted Contact with a saved phone number.
-3. A secret question and answer has been agreed and saved for that contact (see Section 10, CRUD).
-
-## 5. Postconditions
-- **Success:** The event (contact, result, timestamp) is logged. The PWID has seen the result and a recommended next step.
-- **Failure or exit:** No action is taken on the caller's request. Any lock state is saved.
-- A supporter is notified only if the PWID has consented to it (see Rules).
-
-## 6. Business Rules
-| # | Rule |
-|---|---|
-| R1 | Secret answers are stored as a **hash** after normalising (lowercase, trimmed). They are never shown to anyone, including supporters. |
-| R2 | After **3 wrong attempts** for the same contact, verification locks for **10 minutes**. |
-| R3 | The "I asked" button is enabled after a **5-second pause** on the friction screen. |
-| R4 | Each PWID can have up to **5 Trusted Contacts**, each with **one active** secret. |
-| R5 | The app reminds the PWID to **rotate** each secret every **30 days**. |
-| R6 | Supporters see only that "a verification happened" and its result, and only if the PWID has consented. They never see the answer. |
-| R7 | A match is never treated as proof of safety. The result screen always reminds: "Never share codes or passwords." |
-
-## 7. Main Flow
-Trigger: Aisha receives a call or voice note asking her for money.
-
-| Step | PWID action | System response |
-|---|---|---|
-| 1 | Taps the home button **"Someone is asking me for something"**. | Shows "Who says they are calling?" with photo cards of trusted contacts and a **"Someone else"** card. |
-| 2 | Taps **"Mum"**. | Shows friction screen in large text: **"Stop. Ask them your secret question first."** Displays Aisha's question (e.g. "What is our dog's name?"). Button "I asked" is disabled for 5 seconds (R3). |
-| 3 | Taps **"I asked"**. | Shows answer entry: a text box, or 3 picture or word choices if she set up choice mode. Prompt: "What did they say?" |
-| 4 | Enters or picks the answer and taps **"Check"**. | Validates input, normalises it, and compares the hash with the stored hash. |
-| 5a | (If match) Views result. | Green screen with a tick icon and the text **"Matches. This is probably Mum."** Reminder (R7). Buttons: "Done" and "Still unsure? Ask a helper". |
-| 5b | (If no match) Views result. | Red screen with a cross icon and the text **"Does not match. Do not send money or share codes."** Buttons: **"Call Mum on her real number"** (one tap to stored number) and "Ask a helper". |
-| 6 | Taps a button. | Logs the event (contact, result, time, action taken). |
-
-Colour is never the only signal: every result also uses an icon and text.
-
-## 8. Alternate Flows
-| ID | Trigger | Behaviour |
-|---|---|---|
-| A1 | PWID forgot the answer (taps "I forgot"). | System shows "That's okay. Ask another helper" and opens the help request flow (a separate feature). Logged as "Not verified". |
-| A2 | Caller is not a saved contact (taps "Someone else"). | Shows "Hang up and ask a helper before doing anything." Offers "Ask a helper". Logged. |
-| A3 | 30-day rotation reminder is due. | PWID and contact agree a new question and answer. Old secret is replaced and the date is updated. |
-| A4 | PWID prefers picture or word choices. | Setup lets her record the right answer among 3 options. Answer entry then shows choices instead of typing. |
-
-## 9. Exception Flows
-| ID | Condition | System handling |
-|---|---|---|
-| E1 | No secret set for the chosen contact. | Shows "No secret yet" and walks PWID through setting one up with that contact. Verification does not proceed. |
-| E2 | 3 wrong attempts (R2). | Locks the check for 10 minutes. Screen shows only "Call Mum on her real number" and "Ask a helper". Supporter is alerted only if the PWID consented. |
-| E3 | Caller refuses or cannot answer. | PWID taps **"They won't answer"**. System treats it as a mismatch (5b): "Real people can answer. Hang up." |
-| E4 | Contact's saved number is missing or outdated. | Hides the call button. Shows "Ask a helper to update Mum's number." |
-| E5 | Empty or invalid answer input. | Gentle message: "Please type or pick an answer." No attempt is counted. |
-| E6 | PWID taps the wrong card or button. | A "Back" button is on every screen. Choosing the wrong contact can be changed before checking, and no attempt is counted until "Check". |
-
-## 10. CRUD Operations
-| Operation | What it does |
-|---|---|
-| **Create** | Add a Trusted Contact pairing (name, relationship, photo, phone number) with a secret question and hashed answer. Log a verification event. |
-| **Retrieve** | View the contact list, contact details, and verification history (filterable by contact or result). |
-| **Update** | Rotate the secret question and answer. Edit contact details or number. Switch typing or choice mode. |
-| **Delete** | Remove a contact and its secret. Delete individual history entries. |
-
-All forms validate required fields, phone format (Singapore numbers), maximum of 5 contacts, and no duplicate contacts.
-
-## 11. Design Constraints
-- Short sentences (about 8 words or fewer per line), large text, one main action per screen.
-- Calm, non-judgemental wording. Never blame ("Let's check together", not "You made a mistake").
-- Icons and photos alongside text. Minimum touch target 48px.
-
-## 12. Traceability
-| Problem-statement point | Where it is met |
-|---|---|
-| 1. Protective friction | 5-second pause (R3), friction screen, lockout (R2) |
-| 3. Help requests and consented alerts | "Ask a helper" (A1, A2, 5b), consented lock alert (E2) |
-| 4. Privacy and independence | Hashed secrets (R1), supporter visibility limits (R6), PWID-owned setup |
-| 5. Support levels and accessibility | Choice mode (A4), large text and icons (Section 11) |
-
-## 13. Out of Scope
-Voice or deepfake detection, call recording, and reading the PWID's messages. The app verifies **identity through a shared secret**, not audio analysis.
+| **UC-04 Profile & Support Level** (Li) | Aisha logs in with her UC-04 account. Her **support level** sets the answer mode (More help → picture choices by default). Her **privacy settings** decide if and when a helper is told. |
+| **UC-1 Stop & Check** (Afraz) | If the request came as a text or link, she can also check the message itself (A7). |
+| **UC-5 Think Before Paying** (Adam) | If the caller still wants money after a match, **"They want money"** opens UC-5 (step 7). |
+| **Business needs** | **BN-3 Tell real family from fake voices** (main); BN-1 Stop scams at the risky moment (5-second pause); BN-2 Families help without taking over (consented alerts); BN-4 An app every PWID can use (choice mode, read aloud). |
+| **Problem statement** | (1) Protective friction · (3) Easy help and consented alerts · (4) Privacy and independence · (5) Support levels and accessibility |
 
 ---
 
-## 14. LLM Prompt Block (paste into Figma AI or an LLM)
+## 2. Actors and personas
 
-> Design mobile wireframes for a Flask web app called "Safe Word Verifier", for persons with intellectual disabilities (persona: Aisha, 24, reads short sentences, prefers icons). Use the use case above. Produce these screens: (1) Home with a large "Someone is asking me for something" button; (2) Who is calling, as photo cards plus "Someone else"; (3) Friction screen with the secret question and an "I asked" button disabled for 5 seconds; (4) Answer entry, as a text box or 3 choices; (5) Match result, in green with a tick; (6) Mismatch result, in red with a cross and a "Call Mum on her real number" button; (7) Lockout screen; (8) Contact list with add, edit and delete; (9) Secret setup and rotate screen; (10) Verification history. Rules: large text, one main action per screen, icon plus text for every status (never colour alone), a Back button on every screen, calm and non-blaming wording. Follow the flows and exceptions in the use case.
+| Actor (role) | Persona | Type |
+|---|---|---|
+| **PWID user** | Aisha Rahman, 24 | Primary, human |
+| **Trusted Contact** (helper) | Mdm Salmah (Mum), Mr Rahman (Dad), Ms Priya (MINDS support worker) | Secondary, human |
+| **Caller** | Unknown. Says they are Mum or another contact. May be a scammer using an AI-cloned voice. | Secondary, human (outside the app) |
+| **Notification service** (SMS / push) | none (external system) | Secondary, external system |
+| **Phone dialer** | none (the phone's own call app; simulated in the prototype) | Secondary, external system |
+
+**System under design:** the SafeStep web app. It is the system being described, **not an actor**.
+
+### A1. PWID user = Aisha, 24 (primary actor)
+
+| | Aisha |
+|---|---|
+| **Who** | 24, mild intellectual disability. Lives with her mum and dad in Bedok. Works part-time packing orders through a MINDS employment programme. |
+| **Characteristics** | Understands short sentences and icons best. Finds typing long answers tiring. Trusts familiar voices, so a caller who sounds like Mum makes her want to act fast. |
+| **Needs and expectations** | A quick, calm way to know if a caller is really who they say. Clear next steps in plain words. To decide by herself, without anyone reading her messages. |
+| **Support level** | Some help (set in UC-04): Short words + Pictures · helpers see risk alerts only · Mum told about high risk only |
+| **Context of use** | Her own smartphone, in a mobile browser. Usually at work or on the bus, right after a call or voice note asks her for something. |
+| **Digital skills** | Uses WhatsApp calls, voice notes and YouTube every day. Can type short words. Has never heard of "voice cloning". |
+| **Quote** | *"If it sounds like Mum, I want to help. But I don't want to be tricked."* |
+| **Scenario** | On Thursday at 3 pm, a voice that sounds exactly like Mum calls: "I'm in trouble, send me $300 now, don't tell Dad." Aisha remembers SafeStep and says, "I'll call you back." She opens the app, taps **Mum**, and waits 5 seconds. She calls back and asks, "What is our dog's name?" The caller says "Max". The app shows **Does not match**. She taps **Call Mum on her real number**. Mum is at work and never called. Aisha sends nothing and feels proud she checked. |
+| **Permissions** | The **only** person who can add, change or delete her trusted contacts and secrets, and her verification history. |
+| **What she does in this use case** | Picks who the caller claims to be, asks the secret question, enters what they said, reads the result, then calls the real number, asks a helper, calls ScamShield 1799 or taps Done. |
+
+### A2. Trusted Contact = Mdm Salmah, Aisha's mum (secondary actor)
+- **Who:** 52, works full-time in retail. Added by Aisha as a helper with her phone number (9123 4567) and a secret agreed **in person**.
+- **What she does:** answers when Aisha calls her real number; gets an alert **only if** Aisha agreed (UC-04 privacy).
+- **Can:** see that a check happened and its result (if Aisha agreed). **Cannot:** see the secret answer, read Aisha's messages, or change her settings.
 
 ---
 
-## 15. AI Collaboration Record *(complete as you go)*
+## 3. Scenarios
+
+| ID | Scenario | Covered by |
+|---|---|---|
+| **S1** (main) | A cloned "Mum" voice asks Aisha for $300. The answer is wrong. | Main flow → 6b |
+| **S2** | A caller says she is Ms Priya (MINDS) and asks for a one-time code. The answer is right ("Pink"), but the app still reminds: never share codes. | Main flow → 6a |
+| **S3** | An unknown "cousin" asks for help. He is not a saved contact. | A2 |
+| **S4** | "This is Mum, I changed my number. Save this one." | A5 |
+
+---
+
+## 4. Use case UC-3
+
+**Primary actor:** Aisha (PWID user)
+**Secondary actors:** Caller · Trusted Contact (Mum) · Phone dialer · Notification service
+**Goal:** Know if a caller is really a person she trusts before doing what they ask, and get a safe next step
+**Trigger:** Aisha gets a call, voice note or message from someone who says they are a person she trusts, asking for **money, a code or personal details**
+
+**Preconditions:**
+1. Aisha has a SafeStep account and is logged in (UC-04, Part 1).
+2. Aisha has a profile with a support level and privacy settings (UC-04).
+3. Aisha has added at least one trusted contact (Section 5). For the main flow, a secret is saved for the chosen contact (otherwise E1).
+
+**Postconditions:**
+- **Success (match, 6a):** the check is logged with contact, result, action and time. Aisha has seen "This is probably Mum" and the reminder "Never share codes or passwords."
+- **Success (no match, 6b):** the check is logged as "Does not match". Aisha has been told not to send money or codes, and has a safe next step.
+- **Always guaranteed:**
+  - The secret answer is never stored in plain text and never shown to anyone, including helpers.
+  - The app never sends money, blocks the call or records the call. Aisha decides.
+  - A helper is told only if Aisha agreed in UC-04, and never sees the answer.
+  - Any lock state is saved.
+
+**Main flow:**
+
+| Step | Aisha | System |
+|---|---|---|
+| 0 | Tells the caller **"I'll call you back"** and hangs up. (For a voice note or message, she doesn't reply yet.) | — |
+| 1 | Taps **"Someone is asking me for something"** on Home. | Shows **"Who says they are calling?"** with photo cards of her trusted contacts and a **"Someone else"** card. |
+| 2 | Taps **Mum**. | Shows the pause screen in large text: **"Stop. Ask them your secret question first."** with her question *"What is our dog's name?"*. **"I asked"** stays off for 5 seconds. Links: **"They say they have a new number"** (A5), **"I forgot the answer"** (A1). |
+| 3 | Calls the number back (or replies to the voice note by text) and asks the question. Then taps **"I asked"**. | Shows **"What did they say?"** with a text box (Some help), or 3 picture or word choices plus **"None of these"** (More help, A4). Also shows **"They won't answer"** (E3). |
+| 4 | Types **"Max"** and taps **Check**. | Checks the box isn't empty (E5), normalises the answer (lowercase, spaces trimmed), and compares its hash with the stored hash. |
+| 5 | — | Counts the attempt for this contact. |
+| 6a | *(If it matches)* reads the result. | Green screen, tick icon: **"Matches. This is probably Mum."** plus *"Never share codes or passwords."*. Buttons: **Done** · **"They want money"** · **"Still unsure? Ask a helper"**. |
+| 6b | *(If it doesn't match)* reads the result. | Red screen, cross icon: **"Does not match. Don't send money or share codes. Hang up."** Buttons: **"Call Mum on her real number"** · **"Ask a helper"** · **"Call ScamShield 1799"**. |
+| 7 | Taps a button. | **Done** → Home ("Well done for checking!"). **Call Mum on her real number** → phone dialer opens Mum's **saved** number (E8 if it fails). **Ask a helper** → A6. **Call ScamShield 1799** → dialer opens 1799. **They want money** → UC-5 Think Before Paying. |
+| 8 | — | Logs the check: contact, result, action, time (never the answer). If Aisha agreed in UC-04, tells her helper through the notification service (E9). |
+
+Colour is never the only signal: every result also has an icon and words, and can be read aloud.
+
+**Alternative flows:**
+
+| ID | When | What happens |
+|---|---|---|
+| **A1** | Aisha forgot the answer (step 2) | System: *"That's okay. Call Mum on her real number, or ask a helper."* Shows the step 6b buttons. Logged as "Not verified". |
+| **A2** | Caller isn't a saved contact: Aisha taps **"Someone else"** (step 1) | System: *"Hang up. Don't send money or codes."* Buttons: **Ask a helper** (A6) · **Call ScamShield 1799**. Logged as "Someone else". |
+| **A3** | 30-day reminder is due | System: *"Time to change Mum's secret."* Aisha and Mum agree a new question and answer **in person**, never on a call or message. The old secret is replaced and the date updated. |
+| **A4** | Aisha uses choice mode (step 3) | Shows the right answer mixed with 2 others, plus **"None of these"**. "None of these" counts as **no match** (6b). Choice mode is the default for **More help** (UC-04) and can be switched in the contact's settings. |
+| **A5** | Caller says "I changed my number" (step 2) | Aisha taps **"They say they have a new number"**. System: *"Don't trust a new number. Call Mum on her saved number."* The number is never changed from a call. It can only be changed in Helpers with Mum present (Section 5). Logged as "New number". |
+| **A6** | Aisha taps **Ask a helper** (6a, 6b, A1, A2, E2) | Shows her other helpers first (not the person the caller pretended to be), then a ready message: *"Someone said they were Mum and asked me for something. Can you help?"* She taps **Send** and the notification service delivers it. The message holds the result only, never the answer (E9 if it fails). |
+| **A7** | The request came as a text message or link (trigger) | At step 3, Aisha sends the question by text. If the message has a link, she can also use **Stop & Check** (UC-1). |
+| **A8** | Caller's number is hidden (step 3) | She can't call back. System skips to *"Call Mum on her saved number"* (6b buttons). |
+
+**Exception flows:**
+
+| ID | When | What happens |
+|---|---|---|
+| **E1** | No secret saved for that contact (step 2) | *"You and Mum don't have a secret yet."* Shows **Call Mum on her real number**. Offers **"Set one up later, together"** (Section 5). The check does not continue. |
+| **E2** | 3 wrong answers for the same contact (step 5) | Locks checks for that contact for 10 minutes and shows a timer. Only **Call Mum on her real number**, **Ask a helper** and **Call ScamShield 1799** stay. Helper alerted only if Aisha agreed (E9). |
+| **E3** | Caller won't or can't answer (step 3) | Aisha taps **"They won't answer"**. Treated as no match (6b): *"Real family can answer. Hang up."* |
+| **E4** | The contact's saved number is missing or wrong (6b, A1, A5) | The call button is hidden. *"Update Mum's number in Helpers, with Mum there."* Only Aisha can change it (Section 5). |
+| **E5** | Empty answer (step 4) | *"Please type or pick an answer."* No attempt counted. |
+| **E6** | Wrong card or button tapped (steps 1–3) | **Back** on every screen. The contact can be changed before **Check**. No attempt counted until **Check**. |
+| **E7** | The call ends or the app closes mid-check (steps 2–4) | Nothing is logged. Next time: *"Let's start again"* with **Start again**. Wrong attempts already counted are kept, so the lock can't be skipped. |
+| **E8** | The call to the real number fails: no answer or no signal (step 7) | *"Mum didn't answer. Don't send anything yet."* Buttons: **Try again** · **Ask a helper** · **Call ScamShield 1799**. |
+| **E9** | The helper alert or A6 message fails to send (step 8, A6) | The service returns **failed**. System tries once more, then shows it to the helper next time they open SafeStep. Aisha is never blocked. |
+| **E10** | The log fails to save (step 8) | The result stays on screen and is still correct: *"We couldn't save this to your history."* |
+| **E11** | Read aloud isn't available (any step) | *"Turn on your sound to hear this."* The words stay on screen. |
+
+---
+
+## 5. CRUD (trusted contacts, secrets and history)
+| Operation | What it does | Validation |
+|---|---|---|
+| **Create** | Add a contact (name, relationship, photo, phone) with a secret question and hashed answer; log each check. | Required fields; valid Singapore number; max 5 contacts, one secret each; no duplicates; answer saved only as a hash (lowercase, trimmed) |
+| **Retrieve** | View contacts, contact details and verification history (filter by contact or result). | Owner only |
+| **Update** | Change the secret (A3), edit details or number (in person), switch typing or choice mode. | Same as Create |
+| **Delete** | Remove a contact and its secret; delete a history entry. | Confirmation; owner only |
+
+## 6. Design constraints
+- Mobile 390×844, one main action per screen, 48px buttons, 16px text minimum, Read aloud on every screen.
+- Short sentences (about 8 words per line), calm wording, never blaming ("Let's check together").
+- Icon and text on every result, never colour alone. **Answer choices are never read aloud**, because the caller might hear them.
+
+## 7. Out of scope
+Voice or deepfake detection, call recording, and reading Aisha's messages. The app checks **identity with a shared secret**, not the audio.
+
+---
+
+## 8. AI collaboration record
+
 | Item | Details |
 |---|---|
-| AI tool(s) used | [e.g. Figma AI, Claude] |
-| Sections AI-assisted | [e.g. wording of flows, wireframe screens] |
-| What the AI produced | [summary or link to the draft] |
-| What I changed or rejected, and why | [e.g. removed an extra "scan caller voice" screen as out of scope] |
-| Self-check and peer review notes | [your notes, plus 2 teammates' annotations] |
+| **AI tools used** | Claude (Anthropic) for drafting and review of the use case |
+| **Sections AI-assisted** | Wording of flows and exceptions, persona table |
+| **What the AI produced** | A first draft with personas and flows, then a review list of gaps against the Week 9 rubric |
+| **What I changed or rejected, and why** | • Removed "System" as an actor; added Caller, Notification service and Phone dialer. • Widened the trigger to money, codes or personal details (S2). • Fixed preconditions that clashed with E1 and E4. • Added step 0 ("I'll call you back") so Aisha isn't pressured while using the app. • Gave every step 7 button a clear destination and linked UC-04, UC-1 and UC-5. • Added "None of these" (A4), the new-number scam (A5), ScamShield 1799, and E7–E11. • **Rejected** a "scan the caller's voice" screen: deepfake detection is out of scope and unreliable. |
+| **Self-check** | ☑ Actors ☑ Scenarios ☑ Pre/postconditions ☑ Main, alternative and exception flows ☑ CRUD ☑ Traceable to business needs and team use cases |
+| **Peer review** | Li Chengzheng (11 Dec 2026): checked links to UC-04, UC-1 and UC-5, and matching names and wording with the prototype<br>Afraz (11 Dec 2026): (1) Fixed E4 so only Aisha updates a number, matching Section 2. (2) Suggest saying whether a correct answer resets the wrong-answer count in E2, so the lock is predictable. |
