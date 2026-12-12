@@ -23,7 +23,7 @@
 | **UC-5 Check who I'm paying** (Adam) | The **support level** sets the wait time and whether a helper must say OK first. Privacy decides if Ben is told. **Safe people** (UC-5) is a separate list from **Helpers**. |
 | **BN-1** act before recognising the danger | The second check keeps strangers out of the account; the support level sets how much friction UC-1, UC-3 and UC-5 add. |
 | **BN-2** warnings in plain words | Short words / Pictures / Read aloud, text size, language, one action per screen, "I'm stuck". |
-| **BN-3** easy help, consented alerts | Alerts only as Ali allows (M2, M3); "I'm stuck" reaches a helper or MINDS; helper invitation (UC-4b 1a). |
+| **BN-3** easy help, consented alerts | Alerts only as Ali allows (M2, M3); "I'm stuck" reaches a helper or MINDS; helper invitation. |
 | **BN-4** privacy and independence | Only Ali changes his settings; Mum can only **suggest** (UC-4b); Recent changes log. |
 | **BN-5** support needs differ and change | Three levels, **Help me choose**, change any time (M2); a MINDS job coach can sit beside a client (2a). |
 
@@ -39,7 +39,8 @@
 
 | Actor (role) | Persona | Type |
 |---|---|---|
-| **PWID user** | Ali, 24 (also Mei Ling, 31, and Jun, 19) | Primary, human |
+| **Primary PWID user** | Ali, 24 | Primary, human |
+| **Other PWID user** (other personas) | Mei Ling, 31 (S3), Jun, 19 (S4) | Primary in their scenarios |
 | **Trusted Supporter** (Family) | Mdm Aminah, 53, Ali's mum | Secondary (primary in UC-4b) |
 | **Trusted Supporter** (Professional, MINDS) | Mr Daniel, 35, job coach | Secondary, human |
 | **Identity provider** | Google / Apple sign-in, and the phone's Face ID / Touch ID | Secondary, external system |
@@ -58,7 +59,7 @@
 | **Context of use** | His own iPhone, in a mobile browser, on the bus home after work (about 5 minutes). |
 | **Digital skills** | WhatsApp, YouTube and games every day. Has a Gmail account. Has never set up two-step sign-in. |
 | **Quote** | *"I want the app to help me, but not treat me like a kid."* |
-| **Scenario** | See S1. |
+| **Scenario** | S1 (main), S2 (main), S5, S6, S7 |
 | **Permissions** | The **only** person who can change his level, language, what helpers see, when they are told, or delete his account. |
 | **What he does in this use case** | Signs up with Google, saves his phone number, stores his Gmail and password safely, adds Face ID, picks his language, level, explain style and privacy, then later views or changes them and answers Mum's suggestions. |
 
@@ -73,7 +74,7 @@
 | **Context of use** | Android phone, at work during lunch. | His first iPhone, at a MINDS session with his job coach. |
 | **Digital skills** | WhatsApp, PayLah!, Carousell daily. Speaks Mandarin at home. | Voice messages, YouTube and photos. Taps links people send him. |
 | **Quote** | *"I can handle my own phone. I'll ask if I need help."* | *"I don't know which messages are tricks. I want my dad to help me."* |
-| **Scenario** | See S2. | See S3. |
+| **Scenario** | See S3. | See S4. |
 | **Permissions** | Same as Ali. | Same as Ali; consent comes from **his own tap**, never his coach's. |
 | **What they do in this use case** | Signs up with email on Android, picks 中文, Independent, saves in under 3 minutes. | Sets up with Mr Daniel beside him, uses Help me choose, and falls back to an SMS code when Face ID fails. |
 
@@ -88,7 +89,7 @@
 | **Context of use** | Her own smartphone, during work breaks. | Work phone, between client visits. |
 | **Digital skills** | WhatsApp and notifications; unsure about app settings. | Comfortable with apps and work laptops. |
 | **Quote** | *"I want to help him, not control him."* | *"I want my clients to become more independent, safely."* |
-| **Scenario** | See S5. | See S3. |
+| **Scenario** | See S2 (main), S6 | See S4. |
 | **Permissions** | **Can:** see what Ali allows; suggest a change, but only if Ali saved her phone number in Helpers. **Cannot:** change Ali's settings, read his messages, see his password or delete his account. | Same as Mdm Aminah. |
 | **What they do in this use case** | Gets updates when Ali changes settings (if he agreed); suggests changes (UC-4b). | Sits beside a client during setup (2a); reads the screens out but never taps the client's privacy choices. |
 
@@ -96,14 +97,22 @@
 
 ## 3. Scenarios (each one is tested by a flow below)
 
+### Main scenarios (one per use case)
+
+| ID | Use case | Scenario | Flows |
+|---|---|---|---|
+| **S1** | UC-4 | On Monday evening on the bus, Ali taps **Start**, then **Continue with Google**. He types his phone number on the phone keyboard and hears "Keep your Gmail and password safe". He ticks that he wrote them in his notebook, holds the phone up for Face ID, sees "Face ID confirmed" and taps Continue. He keeps English, picks **Some help**, **Pictures** and **Big**, keeps the privacy defaults and saves in about 5 minutes. | UC-4 main flow |
+| **S2** | UC-4b | Mdm Aminah wants to know sooner. She opens Ali's support page, taps **Suggest a change**, picks **Tell me about any risk** and writes "So I can help faster." Ali sees "Mum suggests: Tell Mum about any risk. Either way, Mum can't read your messages." He taps **Yes**. | UC-4b main flow |
+
+### Supporting scenarios
+
 | ID | Scenario | Flows |
 |---|---|---|
-| **S1** | On Monday evening on the bus, Ali taps **Start**, then **Continue with Google**. He types his phone number on the phone keyboard and hears "Keep your Gmail and password safe". He ticks that he wrote them in his notebook, holds the phone up for Face ID, sees "Face ID confirmed" and taps Continue. He keeps English, picks **Some help**, **Pictures** and **Big**, keeps the privacy defaults and saves in about 5 minutes. | Main flow |
-| **S2** | At lunch, Mei Ling taps **Sign up with email** on her Android phone, adds Touch ID, picks **中文** from the language list, **Independent**, Short words, helpers see **Nothing**, **Never** tell. | 4b, 11a, 16, E2 |
-| **S3** | At a MINDS session, Mr Daniel sits beside Jun, who taps **Set up with my helper**. Face ID fails 3 times because Jun moves the phone, so it locks and he uses an **SMS code** from the pop-up. He uses **Help me choose** and gets **More help**. Jun taps "Yes, that's OK" on the privacy screen himself. | 2a, 11b, E5, 18a |
-| **S4** | Ali gets a new phone. He logs in with Google and must do the second check again before Home opens. | 2b, E7 |
-| **S5** | Mdm Aminah suggests "Let me see Ali's check history" with the reason "So I can help you learn". Ali reads it, taps **No**, and keeps "risk alerts only". | UC-4b, 7a |
-| **S6** | Ali taps "I'm stuck" on the second-check screen. He has no helper yet, so he sees **Call someone you trust** and **Call MINDS**. |
+| **S3** | At lunch, Mei Ling taps **Sign up with email** on her Android phone, adds Touch ID, picks **中文** from the language list, **Independent**, Short words, helpers see **Nothing**, **Never** tell. | 4b, 11a, 16, E2 |
+| **S4** | At a MINDS session, Mr Daniel sits beside Jun, who taps **Set up with my helper**. Face ID fails 3 times because Jun moves the phone, so it locks and he uses an **SMS code** from the pop-up. He uses **Help me choose** and gets **More help**. Jun taps "Yes, that's OK" on the privacy screen himself. | 2a, 11b, E5, 18a |
+| **S5** | Ali gets a new phone. He logs in with Google and must do the second check again before Home opens. | 2b |
+| **S6** | Mdm Aminah suggests "Let me see Ali's check history" with the reason "So I can help you learn". Ali reads it, taps **No**, and keeps "risk alerts only". | 4b-2a, 4b-7a |
+| **S7** | Ali taps "I'm stuck" on the second-check screen. He has no helper yet, so he sees **Call someone you trust** and **Call MINDS**. | \*c |
 
 ---
 
@@ -116,7 +125,7 @@
 
 **Preconditions:**
 1. Ali has SafeStep open in a mobile browser on his own phone, which can receive SMS.
-2. For first-time setup: Ali has no SafeStep account. For 2b and M1–M5: his account and profile already exist.
+2. For first-time setup: Ali has no SafeStep account. For 2b: his Google account and profile already exist.
 
 **Main flow (first-time sign-up and setup, Ali alone on an iPhone):**
 
@@ -152,7 +161,7 @@
 
 *Starting and signing in*
 - **2a. Set up with my helper:** Ali taps **Set up with my helper**. A banner says *"A helper is helping you set up. You make the choices."* At step 8 the helper is asked to say the reminder too, but **Ali types his own password**. At step 20 System asks Ali directly, *"Are you OK with these privacy choices?"*, and only Ali's tap continues.
-- **2b. Log in (returning user):** Ali taps **Log in**. The page shows **Continue with Google**, **Continue with Apple** and **Log in with Face ID** first, and **Use email and password instead** as the backup. On a new phone, after 60 days, or before M5, System asks for the second check (steps 10–14). Then Home opens (E7).
+- **2b. Log in (returning user):** Ali taps **Log in**. The page shows **Continue with Google**, **Continue with Apple** and **Log in with Face ID** first, and **Use email and password instead** as the backup. On a new phone, after 60 days, or before M5, System asks for the second check (steps 10–14). Then Home opens.
 - **4a. Continue with Apple:** Apple's sheet shows Ali's name and **Share my email** / **Hide my email**. On iPhone, Ali confirms with Face ID (steps 12–14). Continue at step 7; the reminder at step 8 is about his **Apple ID and password**.
 - **4b. Sign up with email:** Ali types his email, a password and the password again (with **Show password**). System checks: email format; at least 8 letters or numbers with 1 number; not his email; both the same (E1, E2). The password is stored only in scrambled (hashed) form. Continue at step 7; the reminder is about his **email and password**.
 - **11a. Touch ID (Android only):** On Android, step 10 shows **Face ID**, **Touch ID** and the SMS code. If Ali picks Touch ID, step 12 says *"Put your finger on the sensor. Keep it still."* and step 14 shows the fingerprint icon.
@@ -170,7 +179,7 @@
 *Manage my profile (CRUD)*
 - **M1. View (retrieve):** **Me → My profile** shows name, language, level, explain style, text size, privacy, **Your account** (sign-in method, Gmail, phone, second check), his helpers, and **Recent changes**. Each setting has a **Change** button.
 - **M2. Change my support level (update):** Ali taps **Change** and picks **Independent**. System explains in one sentence with a picture (*"You will see fewer warnings for low-risk links."*) and asks **"Change it?"**. Ali taps **Yes**. The change is saved, applied across the app and added to Recent changes. If Ali agreed, the notification service tells Mum *"Ali changed his support level."* (E15).
-- **M3. Change privacy or alerts (update):** Ali changes what helpers see or when they are told and taps **Save**. Only Ali can do this. It is added to Recent changes, and Mum is told her access changed, with no reason given.
+- **M3. Change privacy or alerts (update):** Ali changes what helpers see or when they are told and taps **Save**. Only Ali can do this. It is added to Recent changes, and Mum is told her access changed only if Ali's privacy setting allows, with no reason given.
 - **M4. Change my language (update):** Ali picks a new language from the dropdown and taps **Save** (E16).
 - **M5. Delete my account (delete):** System explains *"This deletes your profile and check history. Your helpers will be told you left. You can't undo this."* Ali taps **Yes, delete**, then passes the second check (steps 10–14 or 11b). System deletes his data, removes his helpers' access and logs him out.
 
@@ -201,7 +210,7 @@
   - Ali has an account with a **second check (Face ID) turned on**. Any password is stored only in hashed form, and nobody (helpers or SafeStep staff) can see it.
   - Ali heard the reminder and confirmed he stored his Gmail and password safely.
   - His phone number, Gmail and sign-in method are shown the same way in My profile.
-  - His profile is saved (English · Ali · Some help · Pictures · Big · risk alerts only · high risk only) and applied to Afraz, Adam and Jia Xuan. He is on Home.
+  - His profile is saved (English · Ali · Some help · Pictures · Big · risk alerts only · high risk only) and applied to Afraz, Adam and Jia Xuan use cases. He is on Home.
 - **Always guaranteed:**
   - No helper can see more than Ali allows, and no helper can change his settings without his **Yes** (UC-4b).
   - Every change appears in Recent changes.
@@ -230,7 +239,7 @@
 8. System applies the change, adds *"Mum suggested, you said yes"* to Recent changes, and tells Mum *"Ali said yes."*
 
 **Alternative flows:**
-- **2a. Suggest "What I can see":** the options are *See nothing*, *See risk alerts only*, or *See their check history too* (*"I could look back at their past checks to help them learn"*). The rest is the same (S5).
+- **2a. Suggest "What I can see":** the options are *See nothing*, *See risk alerts only*, or *See their check history too* (*"I could look back at their past checks to help them learn"*). The rest is the same (S6).
 - **7a. Ali taps No:** his setting stays; Mum sees *"Ali chose to keep his settings."* (neutral, no blame).
 - **7b. Ali taps Talk later:** reminded one day later; Mum sees *"Waiting for Ali."*
 
