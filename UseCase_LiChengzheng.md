@@ -101,7 +101,7 @@
 
 | ID | Use case | Scenario | Flows |
 |---|---|---|---|
-| **S1** | UC-4 | On Monday evening on the bus, Ali taps **Start**, then **Continue with Google**. He types his phone number on the phone keyboard and hears "Keep your Gmail and password safe". He ticks that he wrote them in his notebook, holds the phone up for Face ID, sees "Face ID confirmed" and taps Continue. He keeps English, picks **Some help**, **Pictures** and **Big**, keeps the privacy defaults and saves in about 5 minutes. | UC-4 main flow |
+| **S1** | UC-4 | On Monday, 6 pm on the bus, Ali taps **Start**, then **Continue with Google**. He types his phone number on the phone keyboard and hears "Keep your Gmail and password safe". He ticks that he wrote them in his notebook, holds the phone up for Face ID, sees "Face ID confirmed" and taps Continue. He keeps English, picks **Some help**, **Pictures** and **Big**, keeps the privacy defaults and saves in about 5 minutes. | UC-4 main flow |
 | **S2** | UC-4b | Mdm Aminah wants to know sooner. She opens Ali's support page, taps **Suggest a change**, picks **Tell me about any risk** and writes "So I can help faster." Ali sees "Mum suggests: Tell Mum about any risk. Either way, Mum can't read your messages." He taps **Yes**. | UC-4b main flow |
 
 ### Supporting scenarios
@@ -148,9 +148,9 @@
 
 *Part 2: Set up my profile*
 
-16. System shows **Your account is ready!** and **Which language do you want?** (Step 5 of 9) as a **dropdown list** of 13 languages. Each choice plays a short spoken sample. Ali keeps **English** and taps **Next**.
+16. System shows **Your account is ready!** and **Which language do you want?** (Step 5 of 9) as a **dropdown list** of 13 languages. Each choice plays a short spoken sample. Ali keeps **English** and taps **Next**. From this step on, every screen's words and the Read aloud voice use the chosen language (for example, 中文 gives Chinese text and a Chinese voice).
 17. System shows **What should we call you?** (Step 6 of 9) with an empty box. Ali types **Ali** and taps **Next**.
-18. System shows **How much help do you want?** (Step 7 of 9 · *"Almost done: 2 more steps"*) as 3 picture cards (Independent / Some help / More help), with **Help me choose**. Ali taps **Some help**, then **Next**.
+18. System shows **How much help do you want?** (Step 7 of 9 · *"Almost done: 2 more steps"*) as 3 picture cards (Independent / Some help / More help), with **Help me choose** and **Do this later**. Ali taps **Some help**, then **Next**.
 19. System shows **How should we explain things?** (Step 8 of 9): **Short words / Pictures / Read aloud** (none pre-ticked), text size **Normal / Big / Bigger** with a live preview, **Skip** and **Next**. Ali picks **Pictures** and **Big**, then **Next**.
 20. System shows **Your privacy** (Step 9 of 9 · *"Last step!"*) with safe defaults for Some help: helpers see **Only risk alerts**; tell a helper **High risk only**; the box *"Mum will see: risk alerts ✓ · Mum will NOT see: your messages ✗"*. Ali keeps them and taps **Next**.
 21. System shows **Is this right?** listing language, name, help level, explain style and privacy, each with **Change**, and **Save**.
@@ -174,6 +174,7 @@
 
 *Any step*
 - **\*a. Read aloud:** Ali taps **Read aloud** and System reads the screen. The flow continues unchanged (E14).
+- **\*b. Do this later (steps 18–20):** Ali taps **Do this later**. System keeps anything he already chose and uses the safe settings for the rest (Some help, risk alerts only, high risk only, as in E10; Normal text). It shows *"You can change these any time in Me → My profile"*, then **Home**. **Me** shows a **Finish setting up** card. Alerts start only after he adds a helper (E12).
 - **\*c. I'm stuck (sign-up screens):** if Ali has a helper with a phone number, System shows the helper's card with **Call** and **Message** (*"Can you help me with SafeStep?"*, with nothing about his password). If not, it shows **Call someone you trust**, **Call MINDS**, and *"You can add a helper after setup, in Helpers."* Calls are simulated in the prototype.
 
 *Manage my profile (CRUD)*
